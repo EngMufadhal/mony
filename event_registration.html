@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحة التسجيل في الفعالية</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: #f0f4f8;
+            direction: rtl;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .event-header {
+            background: #2563eb;
+            color: white;
+            padding: 30px;
+            border-radius: 16px 16px 0 0;
+            text-align: center;
+        }
+        .event-header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        .event-header .date {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        .seats-info {
+            background: #3b82f6;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.1em;
+        }
+        .seats-info span {
+            font-weight: bold;
+            font-size: 1.3em;
+            color: #fff;
+        }
+        .registration-form {
+            background: white;
+            padding: 30px;
+            border-radius: 0 0 16px 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #1e293b;
+            font-weight: 600;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+            background: #f8fafc;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #2563eb;
+            background: white;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.1s;
+        }
+        .submit-btn:hover {
+            background: #1d4ed8;
+        }
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+        .submit-btn:disabled {
+            background: #93c5fd;
+            cursor: not-allowed;
+        }
+        .success-msg {
+            display: none;
+            background: #10b981;
+            color: white;
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+        .error-msg {
+            display: none;
+            background: #ef4444;
+            color: white;
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+        .dashboard {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .dashboard h2 {
+            color: #1e293b;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.5em;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+        .stat-card {
+            flex: 1;
+            text-align: center;
+            padding: 20px;
+            background: #eff6ff;
+            border-radius: 12px;
+            border: 2px solid #dbeafe;
+        }
+        .stat-card h3 {
+            color: #2563eb;
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+        .stat-card p {
+            color: #64748b;
+            font-size: 0.9em;
+        }
+        .registrants-list {
+            list-style: none;
+        }
+        .registrant-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 1px solid #f1f5f9;
+            transition: background 0.2s;
+        }
+        .registrant-item:hover {
+            background: #f8fafc;
+        }
+        .registrant-item:last-child {
+            border-bottom: none;
+        }
+        .registrant-name {
+            font-weight: 600;
+            color: #1e293b;
+        }
+        .registrant-email {
+            color: #64748b;
+            font-size: 0.9em;
+        }
+        .registrant-num {
+            background: #2563eb;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.85em;
+        }
+        .empty-state {
+            text-align: center;
+            color: #94a3b8;
+            padding: 30px;
+            font-style: italic;
+        }
+        @media (max-width: 600px) {
+            .stats {
+                flex-direction: column;
+            }
+            .event-header h1 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- عرض الفعالية -->
+        <div class="event-header">
+            <h1>🎯 ورشة عمل: إدارة المصروفات الشخصية</h1>
+            <p class="date">📅 السبت 25 يوليو 2026 | 🕖 7:00 مساءً</p>
+        </div>
+
+        <!-- عدد المقاعد المتبقية -->
+        <div class="seats-info">
+            💺 المقاعد المتبقية: <span id="seatsCount">50</span> مقعد
+        </div>
+
+        <!-- نموذج التسجيل -->
+        <div class="registration-form">
+            <div class="success-msg" id="successMsg">✅ تم التسجيل بنجاح!</div>
+            <div class="error-msg" id="errorMsg">⚠️ يرجى ملء جميع الحقول.</div>
+            
+            <div class="form-group">
+                <label for="fullName">الاسم الكامل</label>
+                <input type="text" id="fullName" placeholder="أدخل اسمك الكامل" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">البريد الإلكتروني</label>
+                <input type="email" id="email" placeholder="example@email.com" required>
+            </div>
+            
+            <button class="submit-btn" id="submitBtn" onclick="register()">تأكيد التسجيل</button>
+        </div>
+
+        <!-- لوحة المسجلين -->
+        <div class="dashboard">
+            <h2>📋 قائمة المسجلين</h2>
+            
+            <div class="stats">
+                <div class="stat-card">
+                    <h3 id="totalRegistrants">0</h3>
+                    <p>إجمالي المسجلين</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="remainingSeats">50</h3>
+                    <p>المقاعد المتبقية</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="capacity">50</h3>
+                    <p>السعة الكلية</p>
+                </div>
+            </div>
+
+            <ul class="registrants-list" id="registrantsList">
+                <li class="empty-state">لا يوجد مسجلين بعد. كن أول المسجلين!</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        let registrants = [];
+        const CAPACITY = 50;
+        let remainingSeats = CAPACITY;
+
+        function updateSeats() {
+            document.getElementById('seatsCount').textContent = remainingSeats;
+            document.getElementById('remainingSeats').textContent = remainingSeats;
+            document.getElementById('totalRegistrants').textContent = registrants.length;
+        }
+
+        function updateRegistrantsList() {
+            const list = document.getElementById('registrantsList');
+            if (registrants.length === 0) {
+                list.innerHTML = '<li class="empty-state">لا يوجد مسجلين بعد. كن أول المسجلين!</li>';
+                return;
+            }
+            
+            list.innerHTML = registrants.map((reg, index) => `
+                <li class="registrant-item">
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <span class="registrant-num">${index + 1}</span>
+                        <div>
+                            <div class="registrant-name">${reg.name}</div>
+                            <div class="registrant-email">${reg.email}</div>
+                        </div>
+                    </div>
+                    <span style="color: #10b981; font-size: 0.85em;">✓ مسجل</span>
+                </li>
+            `).join('');
+        }
+
+        function register() {
+            const nameInput = document.getElementById('fullName');
+            const emailInput = document.getElementById('email');
+            const successMsg = document.getElementById('successMsg');
+            const errorMsg = document.getElementById('errorMsg');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            // إخفاء الرسائل السابقة
+            successMsg.style.display = 'none';
+            errorMsg.style.display = 'none';
+            
+            const name = nameInput.value.trim();
+            const email = emailInput.value.trim();
+            
+            // التحقق من الحقول
+            if (!name || !email) {
+                errorMsg.style.display = 'block';
+                return;
+            }
+            
+            // التحقق من البريد الإلكتروني
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                errorMsg.textContent = '⚠️ يرجى إدخال بريد إلكتروني صحيح.';
+                errorMsg.style.display = 'block';
+                return;
+            }
+            
+            // التحقق من وجود المقاعد
+            if (remainingSeats <= 0) {
+                errorMsg.textContent = '⚠️ عذراً، لا توجد مقاعد متبقية.';
+                errorMsg.style.display = 'block';
+                submitBtn.disabled = true;
+                return;
+            }
+            
+            // التحقق من عدم التكرار
+            if (registrants.some(r => r.email === email)) {
+                errorMsg.textContent = '⚠️ هذا البريد مسجل مسبقاً.';
+                errorMsg.style.display = 'block';
+                return;
+            }
+            
+            // إضافة المسجل
+            registrants.push({ name, email });
+            remainingSeats--;
+            
+            // تحديث الواجهة
+            updateSeats();
+            updateRegistrantsList();
+            
+            // عرض رسالة النجاح
+            successMsg.style.display = 'block';
+            
+            // تفريغ الحقول
+            nameInput.value = '';
+            emailInput.value = '';
+            
+            // تعطيل الزر إذا نفدت المقاعد
+            if (remainingSeats <= 0) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'تم اكتمال المقاعد';
+            }
+            
+            setTimeout(() => {
+                successMsg.style.display = 'none';
+            }, 3000);
+        }
+
+        // السماح بالتسجيل بضغطة Enter
+        document.getElementById('email').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') register();
+        });
+        document.getElementById('fullName').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') register();
+        });
+    </script>
+
+</body>
+</html>
